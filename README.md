@@ -3,6 +3,27 @@
 ธีมสกัดจากโปรเจกต์ Django-CHAT-APPLICATION (`static/css/oc-v4.css` + `base_admin.html`)
 เอาไปใช้กับเว็บอื่นให้หน้าตา/สีตรงกันทั้ง SweetAlert2, flatpickr (datetimepicker), modal, ปุ่ม, ฟอร์ม
 
+## ใช้กับ Claude Code
+
+แปะบรรทัดนี้ในโปรเจกต์ไหนก็ได้:
+
+> ใช้ธีมจาก https://github.com/PICHETSANGPHETCHARAT/jobbkk-glass-theme อ่าน README แล้วทำ UI ให้ธีมตรงกัน
+
+หรือเพิ่มใน `CLAUDE.md` ของโปรเจกต์นั้นเพื่อให้เห็นทุก session:
+
+```
+ธีม UI ของเว็บนี้ใช้ https://github.com/PICHETSANGPHETCHARAT/jobbkk-glass-theme — อ่าน README ของ repo นั้นก่อนแต่ง UI/modal/datepicker
+```
+
+## ใช้ผ่าน CDN โดยไม่ต้อง clone (jsDelivr)
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/PICHETSANGPHETCHARAT/jobbkk-glass-theme@main/jobbkk-glass-theme.css">
+<script src="https://cdn.jsdelivr.net/gh/PICHETSANGPHETCHARAT/jobbkk-glass-theme@main/jobbkk-glass-helpers.js"></script>
+```
+
+(cache ของ jsDelivr อัปเดตช้าได้ ~1 วัน ถ้าอยาก pin เวอร์ชันให้ใช้ commit hash แทน `@main`)
+
 ## ไฟล์ในชุดนี้
 
 | ไฟล์ | คืออะไร |
