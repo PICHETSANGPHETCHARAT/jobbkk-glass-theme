@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JOBBKK Liquid Glass Theme — demo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/th.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+
+  <!-- ธีม (หลัง flatpickr.min.css) -->
+  <link rel="stylesheet" href="jobbkk-glass-theme.css">
+  <script src="jobbkk-glass-helpers.js"></script>
+
+  <style>
+    body{margin:0;padding:28px;min-height:100vh}
+    .wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+    .panel{padding:22px}
+    h1{font-size:20px;margin:0}
+    h2{font-size:14px;color:var(--ink-soft);margin:0 0 14px;text-transform:uppercase;letter-spacing:.06em}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  </style>
+</head>
+<body class="glass-bg">
+<div class="wrap">
+
+  <div class="glass sq panel">
+    <h1>JOBBKK Liquid Glass Theme <span class="oc-pill"><i class="fas fa-swatchbook"></i> demo</span></h1>
+  </div>
+
+  <div class="glass sq panel">
+    <h2>ปุ่ม</h2>
+    <div class="row">
+      <button class="oc-btn oc-btn-primary"><i class="fas fa-check"></i> Primary</button>
+      <button class="oc-btn oc-btn-ghost">Ghost</button>
+      <button class="oc-btn oc-btn-danger"><i class="fas fa-trash"></i> Danger</button>
+      <button class="oc-btn oc-btn-primary oc-btn-sm">Small</button>
+      <span class="chip">chip</span>
+      <span class="chip on"><i class="fas fa-filter"></i> chip on</span>
+    </div>
+  </div>
+
+  <div class="glass sq panel">
+    <h2>SweetAlert2</h2>
+    <div class="row">
+      <button class="oc-btn oc-btn-primary" onclick="Swal.fire({title:'สำเร็จ!',text:'บันทึกข้อมูลเรียบร้อยแล้ว',icon:'success',confirmButtonText:'ตกลง'})">success</button>
+      <button class="oc-btn oc-btn-ghost" onclick="ocAsk('ต้องการลบรายการนี้ใช่หรือไม่?').then(ok=>ok&&ocToast('ลบแล้ว'))">confirm (ocAsk)</button>
+      <button class="oc-btn oc-btn-ghost" onclick="ocToast('บันทึกแล้ว')">toast</button>
+    </div>
+  </div>
+
+  <div class="glass sq panel">
+    <h2>flatpickr (datetimepicker)</h2>
+    <div class="row">
+      <div style="flex:1;min-width:180px">
+        <label class="oc-label">วันที่ <span class="req">*</span></label>
+        <input id="d1" class="oc-field" placeholder="เลือกวันที่">
+      </div>
+      <div style="flex:1;min-width:180px">
+        <label class="oc-label">วันที่ + เวลา</label>
+        <input id="d2" class="oc-field" placeholder="เลือกวันเวลา">
+      </div>
+      <div style="flex:1;min-width:140px">
+        <label class="oc-label">เวลา (ทีละ 5 นาที)</label>
+        <input id="d3" class="oc-field" placeholder="เลือกเวลา">
+      </div>
+    </div>
+  </div>
+
+  <div class="glass sq panel">
+    <h2>ฟอร์ม + ค้นหา</h2>
+    <div class="row">
+      <div class="search"><i class="fas fa-search"></i><input placeholder="ค้นหา..."></div>
+      <input class="oc-field" style="flex:1" placeholder="oc-field ปกติ">
+    </div>
+  </div>
+
+  <div class="glass sq panel">
+    <h2>Stat + ตาราง</h2>
+    <div class="oc-stat-grid">
+      <div class="oc-stat"><span class="oc-stat-num">128</span><span class="oc-stat-label">ทั้งหมด</span></div>
+      <div class="oc-stat oc-stat-ok"><span class="oc-stat-num">96</span><span class="oc-stat-label">สำเร็จ</span></div>
+      <div class="oc-stat oc-stat-bad"><span class="oc-stat-num">7</span><span class="oc-stat-label">ผิดพลาด</span></div>
+    </div>
+    <div class="oc-table-wrap">
+      <table class="oc-table">
+        <thead><tr><th>ชื่อ</th><th>สถานะ</th><th>วันที่</th></tr></thead>
+        <tbody>
+          <tr><td>ตัวอย่างที่หนึ่ง</td><td><span class="oc-pill">active</span></td><td>2026-07-06</td></tr>
+          <tr><td>ตัวอย่างที่สอง</td><td><span class="oc-pill">active</span></td><td>2026-07-05</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="oc-pager">
+      <a href="#">«</a><span class="on">1</span><a href="#">2</a><a href="#">3</a><a href="#">»</a>
+    </div>
+  </div>
+
+</div>
+<script>
+  ocDatePicker('#d1');
+  ocDateTimePicker('#d2');
+  ocTimePicker('#d3');
+</script>
+</body>
+</html>

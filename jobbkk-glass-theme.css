@@ -1,0 +1,205 @@
+/* ============================================================
+   JOBBKK Liquid Glass Theme — portable kit
+   สกัดจาก Django-CHAT-APPLICATION (oc-v4.css + base_admin.html)
+   ใช้ได้กับทุกเว็บ: โหลดไฟล์นี้หลัง CSS ของ library
+   (sweetalert2, flatpickr) เพื่อให้ override ทำงาน
+   ============================================================ */
+
+/* ---------- 1. Design tokens ---------- */
+:root{
+  --jobbkk:#d42500;        /* สีแบรนด์หลัก */
+  --jobbkk-2:#f0303d;      /* gradient start */
+  --jobbkk-deep:#a81d00;   /* gradient end */
+  --line:#06c755;          /* LINE green */
+  --fb:#1877f2;            /* Facebook blue */
+  --ink:#1f2430;           /* ตัวหนังสือหลัก */
+  --ink-soft:#5b6472;      /* ตัวหนังสือรอง */
+  --ring:rgba(212,37,0,.22);          /* focus ring */
+  --glass-border:rgba(255,255,255,.55);
+  font-synthesis:none;
+}
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body{
+  font-family:'IBM Plex Sans Thai',system-ui,-apple-system,sans-serif;
+  color:var(--ink);font-size:14px;
+}
+button{font-family:inherit;cursor:pointer}
+
+/* ---------- 2. ฉากหลัง + แก่นกระจก ---------- */
+.glass-bg{background:#f5f6f8;position:relative;overflow:hidden}
+.glass{
+  background:rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid var(--glass-border);
+  box-shadow:0 8px 30px rgba(31,38,135,.16), inset 0 1px 0 rgba(255,255,255,.65);
+}
+.glass-dark{
+  background:rgba(22,18,24,.62);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 8px 30px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.glass-tint{
+  background:linear-gradient(135deg, rgba(240,48,61,.92), rgba(168,29,0,.86));
+  -webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);
+  border:1px solid rgba(255,255,255,.32);
+  box-shadow:0 8px 22px rgba(212,37,0,.32), inset 0 1px 0 rgba(255,255,255,.5);
+  color:#fff;
+}
+.glass-pill{
+  background:rgba(255,255,255,.46);
+  -webkit-backdrop-filter:blur(13px) saturate(160%);backdrop-filter:blur(13px) saturate(160%);
+  border:1px solid rgba(255,255,255,.5);
+}
+.sq{border-radius:22px}
+.sq-sm{border-radius:14px}
+
+/* scrollbar บาง */
+.scroll::-webkit-scrollbar{width:7px;height:7px}
+.scroll::-webkit-scrollbar-thumb{background:rgba(120,120,140,.35);border-radius:4px}
+.scroll::-webkit-scrollbar-thumb:hover{background:rgba(120,120,140,.55)}
+
+/* ---------- 3. ปุ่ม ---------- */
+.oc-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:12px;padding:9px 18px;font-size:13.5px;font-weight:600;font-family:inherit;cursor:pointer;text-decoration:none;white-space:nowrap;transition:filter .12s,box-shadow .12s,transform .1s,background .15s,color .15s}
+.oc-btn:active{transform:translateY(1px)}
+.oc-btn-primary{background:linear-gradient(135deg,var(--jobbkk-2),var(--jobbkk-deep));color:#fff;box-shadow:0 4px 14px rgba(212,37,0,.28)}
+.oc-btn-primary:hover{filter:brightness(1.06);box-shadow:0 6px 18px rgba(212,37,0,.36)}
+.oc-btn-ghost{background:rgba(255,255,255,.6);color:var(--ink);border-color:var(--glass-border)}
+.oc-btn-ghost:hover{background:rgba(255,255,255,.9)}
+.oc-btn-danger{background:rgba(255,255,255,.55);color:#dc2626;border-color:rgba(220,38,38,.32)}
+.oc-btn-danger:hover{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;border-color:transparent}
+.oc-btn-sm{padding:6px 13px;font-size:12.5px;border-radius:10px}
+/* ไอคอนในปุ่มไม่รับคลิก -> event.target เป็นปุ่มเสมอ */
+.oc-btn i,.oc-btn svg{pointer-events:none}
+
+/* ---------- 4. ฟอร์ม ---------- */
+.oc-field{width:100%;background:rgba(255,255,255,.74);border:1px solid var(--glass-border);border-radius:12px;padding:10px 14px;font-size:14px;font-family:inherit;color:var(--ink);outline:none;box-shadow:0 1px 2px rgba(20,20,40,.04);transition:border-color .15s,box-shadow .15s,background .15s}
+.oc-field:focus{border-color:var(--jobbkk-2);box-shadow:0 0 0 3px var(--ring);background:rgba(255,255,255,.96)}
+.oc-label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px}
+.oc-label .req{color:var(--jobbkk-2)}
+.oc-err{font-size:11.5px;color:#dc2626;margin-top:5px;font-style:italic}
+
+/* ช่องค้นหา (มีไอคอนแว่นขยายซ้าย — ตัว input ต้องเผื่อ padding-left) */
+.search{position:relative;flex:1}
+.search i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#9aa1ad;font-size:13px}
+.search input{width:100%;border:1px solid rgba(255,255,255,.6);border-radius:13px;padding:9px 12px 9px 34px;font-size:13.5px;color:var(--ink);background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.search input:focus{outline:none;box-shadow:0 0 0 3px var(--ring);background:rgba(255,255,255,.72)}
+
+/* chip filter */
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:6px 11px;border-radius:11px;color:var(--ink-soft);background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.6);text-decoration:none}
+.chip.on{background:linear-gradient(135deg,rgba(240,48,61,.92),rgba(168,29,0,.84));color:#fff;border-color:rgba(255,255,255,.35)}
+
+/* ---------- 5. ตาราง + pagination + stat ---------- */
+.oc-table-wrap{overflow-x:auto}
+.oc-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.oc-table th{text-align:left;font-weight:600;color:var(--ink-soft);padding:11px 14px;border-bottom:1px solid rgba(0,0,0,.08);white-space:nowrap;font-size:12.5px}
+.oc-table td{padding:12px 14px;border-bottom:1px solid rgba(0,0,0,.05);color:var(--ink);vertical-align:middle}
+.oc-table tbody tr{transition:background .12s}
+.oc-table tbody tr:hover{background:rgba(212,37,0,.045)}
+.oc-table tbody tr:last-child td{border-bottom:0}
+
+.oc-pager{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:20px 0 4px}
+.oc-pager a,.oc-pager span{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 11px;border-radius:10px;font-size:13px;text-decoration:none;border:1px solid var(--glass-border);background:rgba(255,255,255,.55);color:var(--ink-soft)}
+.oc-pager a:hover{background:rgba(255,255,255,.9);color:var(--jobbkk)}
+.oc-pager .on{background:linear-gradient(135deg,var(--jobbkk-2),var(--jobbkk-deep));color:#fff;border-color:transparent;font-weight:600}
+
+.oc-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.oc-stat{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--glass-border);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:3px;box-shadow:0 6px 18px rgba(31,38,135,.08)}
+.oc-stat-num{font-size:26px;font-weight:700;color:var(--jobbkk);line-height:1.1}
+.oc-stat-label{font-size:11.5px;font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em}
+.oc-stat-ok .oc-stat-num{color:#0d9488}
+.oc-stat-bad .oc-stat-num{color:#dc2626}
+.oc-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--jobbkk);background:rgba(212,37,0,.08);border:1px solid rgba(212,37,0,.18)}
+
+/* ============================================================
+   6. SweetAlert2 -> liquid glass
+   (ใช้ !important เพื่อ override สีที่อาจตั้งใน JS แต่ละจุด)
+   ============================================================ */
+.swal2-popup{
+  background:rgba(255,255,255,.6) !important;
+  -webkit-backdrop-filter:blur(34px) saturate(180%);backdrop-filter:blur(34px) saturate(180%);
+  border:1px solid rgba(255,255,255,.5) !important;
+  border-radius:22px !important;
+  box-shadow:0 24px 60px rgba(31,38,135,.28), inset 0 1px 0 rgba(255,255,255,.6) !important;
+}
+.swal2-title{color:#1f2430 !important;font-weight:700 !important}
+.swal2-html-container,.swal2-content{color:#5b6472 !important}
+.swal2-actions{gap:10px}
+.swal2-styled{
+  background-image:none !important;box-shadow:none !important;
+  border-radius:12px !important;font-weight:600 !important;transition:filter .12s,background .15s;
+}
+.swal2-styled.swal2-confirm{
+  background:linear-gradient(135deg,#f0303d,#a81d00) !important;color:#fff !important;
+  box-shadow:0 6px 16px rgba(212,37,0,.32) !important;border:0 !important;
+}
+.swal2-styled.swal2-confirm:hover{filter:brightness(1.07) !important}
+.swal2-styled.swal2-deny{
+  background:linear-gradient(135deg,#ef4444,#b91c1c) !important;color:#fff !important;border:0 !important;
+}
+.swal2-styled.swal2-cancel{
+  background:rgba(255,255,255,.55) !important;color:#1f2430 !important;
+  border:1px solid rgba(0,0,0,.1) !important;
+}
+.swal2-styled.swal2-cancel:hover{background:rgba(255,255,255,.9) !important}
+/* toast มุมจอ -> กระจกบางๆ */
+.swal2-toast{
+  background:rgba(255,255,255,.9) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  border:1px solid rgba(255,255,255,.6) !important;border-radius:14px !important;
+  box-shadow:0 10px 28px rgba(31,38,135,.18) !important;
+}
+
+/* ============================================================
+   7. flatpickr (datetimepicker) -> liquid glass
+   (โหลดไฟล์นี้ "หลัง" flatpickr.min.css)
+   ============================================================ */
+.flatpickr-calendar{
+  background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+  border:1px solid rgba(255,255,255,.8);border-radius:18px;
+  box-shadow:0 20px 50px rgba(120,40,30,.18), inset 0 1px 0 rgba(255,255,255,.9);
+  font-family:'IBM Plex Sans Thai',system-ui,sans-serif;
+}
+.flatpickr-calendar.arrowTop:before{border-bottom-color:rgba(255,255,255,.85)}
+.flatpickr-calendar.arrowTop:after{border-bottom-color:rgba(255,255,255,.72)}
+.flatpickr-calendar.arrowBottom:before{border-top-color:rgba(255,255,255,.85)}
+.flatpickr-calendar.arrowBottom:after{border-top-color:rgba(255,255,255,.72)}
+.flatpickr-months,.flatpickr-weekdays,.flatpickr-monthDropdown-months{background:transparent}
+.flatpickr-month,.flatpickr-current-month .flatpickr-monthDropdown-months,.flatpickr-current-month input.cur-year{color:#1f2430;font-weight:600}
+.flatpickr-weekday{color:#5b6472;font-weight:600}
+.flatpickr-day{color:#1f2430;border-radius:10px;font-weight:500}
+.flatpickr-day:hover,.flatpickr-day:focus{background:rgba(212,37,0,.10);border-color:transparent}
+.flatpickr-day.today{border-color:rgba(212,37,0,.5)}
+.flatpickr-day.today:hover{background:rgba(212,37,0,.12);color:#1f2430}
+.flatpickr-day.selected,.flatpickr-day.selected:hover,.flatpickr-day.startRange,.flatpickr-day.endRange{
+  background:linear-gradient(135deg,#f0303d,#a81d00);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(212,37,0,.32)}
+.flatpickr-day.inRange{background:rgba(212,37,0,.12);border-color:transparent;box-shadow:none}
+.flatpickr-day.flatpickr-disabled,.flatpickr-day.prevMonthDay,.flatpickr-day.nextMonthDay{color:rgba(31,36,48,.3)}
+.flatpickr-months .flatpickr-prev-month svg,.flatpickr-months .flatpickr-next-month svg{fill:#5b6472}
+.flatpickr-months .flatpickr-prev-month:hover svg,.flatpickr-months .flatpickr-next-month:hover svg{fill:#d42500}
+.numInputWrapper span.arrowUp:after{border-bottom-color:#5b6472}
+.numInputWrapper span.arrowDown:after{border-top-color:#5b6472}
+
+/* ============================================================
+   8. Bootstrap modal -> liquid glass (ถ้าเว็บนั้นใช้ Bootstrap)
+   ครอบด้วย class .glass-modal ที่ตัว .modal
+   ============================================================ */
+.glass-modal .modal-content{
+  background:rgba(255,255,255,.62) !important;
+  -webkit-backdrop-filter:blur(34px) saturate(180%);backdrop-filter:blur(34px) saturate(180%);
+  border:1px solid rgba(255,255,255,.5) !important;
+  border-radius:22px !important;
+  box-shadow:0 24px 60px rgba(31,38,135,.28) !important;
+}
+.glass-modal .modal-header,.glass-modal .modal-footer{border-color:rgba(0,0,0,.07) !important}
+.glass-modal .modal-title{color:#1f2430 !important;font-weight:700 !important}
+.glass-modal .modal-footer .btn-primary{
+  background:linear-gradient(135deg,#f0303d,#a81d00) !important;border:0 !important;
+  box-shadow:0 5px 14px rgba(212,37,0,.3) !important;
+}
+.glass-modal .modal-footer .btn-primary:hover{filter:brightness(1.07) !important}
+.glass-modal .modal-footer .btn-secondary{
+  background:rgba(255,255,255,.6) !important;color:#1f2430 !important;border:1px solid rgba(0,0,0,.1) !important;
+}
+.glass-modal .modal-footer .btn-secondary:hover{background:rgba(255,255,255,.9) !important}
