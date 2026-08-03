@@ -35,6 +35,16 @@
   </div>
 
   <div class="glass sq panel">
+    <h2>Nav (header)</h2>
+    <div class="row">
+      <a href="#" class="nav-link on">Dashboard</a>
+      <a href="#" class="nav-link">Settings</a>
+      <a href="#" class="nav-link">Schedule</a>
+      <a href="#" class="nav-link">Compare</a>
+    </div>
+  </div>
+
+  <div class="glass sq panel">
     <h2>ปุ่ม</h2>
     <div class="row">
       <button class="oc-btn oc-btn-primary"><i class="fas fa-check"></i> Primary</button>
@@ -43,6 +53,35 @@
       <button class="oc-btn oc-btn-primary oc-btn-sm">Small</button>
       <span class="chip">chip</span>
       <span class="chip on"><i class="fas fa-filter"></i> chip on</span>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="oc-btn oc-btn-amber"><i class="fas fa-right-left"></i> Amber</button>
+      <button class="oc-btn oc-btn-emerald"><i class="fas fa-circle-check"></i> Emerald</button>
+      <button class="oc-btn oc-btn-sky"><i class="fas fa-rotate"></i> Sky</button>
+      <button class="oc-btn oc-btn-red"><i class="fas fa-ban"></i> Red</button>
+      <button class="oc-btn oc-btn-primary" disabled>Disabled</button>
+    </div>
+  </div>
+
+  <div class="glass sq panel">
+    <h2>Modal เขียนเอง (glass-modal-panel — ทึบ 94% มองทะลุไม่เห็นข้างหลัง)</h2>
+    <div class="row">
+      <button class="oc-btn oc-btn-primary" onclick="document.getElementById('demo-modal').style.display='block'">เปิด modal</button>
+    </div>
+  </div>
+
+  <div id="demo-modal" style="display:none;position:fixed;inset:0;z-index:50">
+    <div style="position:fixed;inset:0;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)"
+         onclick="document.getElementById('demo-modal').style.display='none'"></div>
+    <div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;pointer-events:none">
+      <div class="glass-modal-panel" style="max-width:28rem;width:100%;padding:24px;pointer-events:auto">
+        <h3 style="margin:0 0 8px;font-size:18px;font-weight:700">ยืนยันการทำรายการ</h3>
+        <p style="margin:0 0 22px;font-size:14px;color:var(--ink-soft)">ตัวอย่าง modal ที่เขียนเอง — กล่องทึบ 94% + เบลอฉากหลัง อ่านง่ายไม่โดนมองทะลุ</p>
+        <div class="row" style="justify-content:flex-end">
+          <button class="oc-btn oc-btn-ghost" onclick="document.getElementById('demo-modal').style.display='none'">ยกเลิก</button>
+          <button class="oc-btn oc-btn-primary" onclick="document.getElementById('demo-modal').style.display='none'">ยืนยัน</button>
+        </div>
+      </div>
     </div>
   </div>
 

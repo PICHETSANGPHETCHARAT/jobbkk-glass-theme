@@ -68,8 +68,19 @@
 
 สูตรที่ใช้ซ้ำทั้งธีม:
 - ปุ่ม/องค์ประกอบ primary: `linear-gradient(135deg, #f0303d, #a81d00)` + เงา `0 4-6px 14-16px rgba(212,37,0,.28-.34)`
-- กระจก: `background: rgba(255,255,255,.5-.72)` + `backdrop-filter: blur(22-34px) saturate(180%)` + ขอบขาวโปร่ง
+- กระจก: `background: rgba(255,255,255,.66-.94)` + `backdrop-filter: blur(22-34px) saturate(180%)` + ขอบขาวโปร่ง
 - มุมโค้ง: card/popup `22px`, ปุ่ม/ช่องกรอก `12px`, วันในปฏิทิน `10px`
+
+### กติกาความทึบ (สำคัญ — กันกระจกใสเกินจนอ่านไม่ออก)
+
+| องค์ประกอบ | ความทึบขั้นต่ำ | ในธีม |
+|---|---|---|
+| การ์ด/panel (`.glass`) | **.66** | `.66` |
+| datepicker (`.flatpickr-calendar`) | .85 | `.88` |
+| modal ทุกชนิด (Swal, Bootstrap, custom) | **.92** | `.92-.94` |
+
+modal ห้ามใสจนมองทะลุเห็นเนื้อหาข้างหลัง — ใช้ความทึบ ≥ .92 + เบลอฉากหลังด้วย
+overlay `background:rgba(0,0,0,.4)` + `backdrop-filter:blur(4px)` เสมอ
 
 ## SweetAlert2
 
@@ -112,13 +123,28 @@ flatpickr('.bh-time', { enableTime:true, noCalendar:true, dateFormat:'H:i',
 <div class="modal glass-modal" id="myModal">...</div>
 ```
 
+## Modal ที่เขียนเอง (ไม่ใช้ Bootstrap/Swal)
+
+ใส่ `glass-modal-panel` ที่ตัวกล่อง modal — ทึบ 94% + blur ฉากหลัง มองทะลุไม่เห็นเนื้อหาข้างหลัง:
+
+```html
+<div class="fixed inset-0">                                   <!-- overlay -->
+  <div style="position:fixed;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(4px)"></div>
+  <div class="glass-modal-panel" style="max-width:28rem;padding:24px">...</div>
+</div>
+```
+
 ## Component classes อื่นๆ
 
 - `glass` / `glass-dark` / `glass-tint` / `glass-pill` + `sq` (โค้ง 22px) / `sq-sm` (14px)
+- `glass-bg` บน `<body>`: ได้พื้น #f5f6f8 + blob สีแบรนด์จางๆ มุมจอโดยอัตโนมัติ (เลื่อนหน้าได้ปกติ)
 - ปุ่ม: `oc-btn` + `oc-btn-primary` / `oc-btn-ghost` / `oc-btn-danger` / `oc-btn-sm`
+- ปุ่ม gradient สีความหมายเฉพาะ: `oc-btn-amber` (เตือน/failover) / `oc-btn-emerald` (apply/เปิด) / `oc-btn-sky` (info/recovery) / `oc-btn-red` (ยืนยันลบใน confirm dialog)
+- nav บน header: `nav-link` / `nav-link on` (active = gradient แบรนด์)
 - ฟอร์ม: `oc-field`, `oc-label` (+ `<span class="req">*</span>`), `oc-err`
 - ค้นหา: `<div class="search"><i class="fas fa-search"></i><input></div>`
 - filter chip: `chip` / `chip on`
 - ตาราง: `oc-table-wrap > oc-table`, pagination: `oc-pager` (หน้าปัจจุบัน = `on`)
 - stat card: `oc-stat-grid > oc-stat` (`oc-stat-num`, `oc-stat-label`, variant `oc-stat-ok`/`oc-stat-bad`)
 - badge: `oc-pill`
+- modal เขียนเอง: `glass-modal-panel`
