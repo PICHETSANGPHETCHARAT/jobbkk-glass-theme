@@ -255,3 +255,9 @@ body.glass-bg::after{
   background:rgba(255,255,255,.6) !important;color:#1f2430 !important;border:1px solid rgba(0,0,0,.1) !important;
 }
 .glass-modal .modal-footer .btn-secondary:hover{background:rgba(255,255,255,.9) !important}
+
+/* ---------- fix: gradient + border 1px โปร่งใส/กึ่งโปร่งใส ----------
+   background shorthand reset origin เป็น padding-box ทำให้ gradient วนซ้ำในโซน border
+   เห็นเป็นเส้นสีเข้มที่ขอบ — rule นี้ต้องอยู่ท้ายไฟล์เพื่อชนะ shorthand ทุกตัว */
+.nav-link.on,.chip.on,.oc-pager .on,
+.flatpickr-day.selected,.flatpickr-day.startRange,.flatpickr-day.endRange{background-origin:border-box}
