@@ -74,7 +74,7 @@ body.glass-bg::after{
 .scroll::-webkit-scrollbar-thumb:hover{background:rgba(120,120,140,.55)}
 
 /* ---------- 3. ปุ่ม ---------- */
-.oc-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;background-origin:border-box;border-radius:12px;padding:9px 18px;font-size:13.5px;font-weight:600;font-family:inherit;cursor:pointer;text-decoration:none;white-space:nowrap;transition:filter .12s,box-shadow .12s,transform .1s,background .15s,color .15s}
+.oc-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:12px;padding:9px 18px;font-size:13.5px;font-weight:600;font-family:inherit;cursor:pointer;text-decoration:none;white-space:nowrap;transition:filter .12s,box-shadow .12s,transform .1s,background .15s,color .15s}
 .oc-btn:active{transform:translateY(1px)}
 .oc-btn-primary{background:linear-gradient(135deg,var(--jobbkk-2),var(--jobbkk-deep));color:#fff;box-shadow:0 4px 14px rgba(212,37,0,.28)}
 .oc-btn-primary:hover{filter:brightness(1.06);box-shadow:0 6px 18px rgba(212,37,0,.36)}
@@ -92,6 +92,8 @@ body.glass-bg::after{
 .oc-btn-sky:hover{filter:brightness(1.06);box-shadow:0 6px 18px rgba(2,132,199,.36)}
 .oc-btn-red{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;box-shadow:0 4px 14px rgba(220,38,38,.28)}
 .oc-btn-red:hover{filter:brightness(1.06)}
+/* ปุ่ม gradient + border โปร่งใส: gradient เริ่มที่ padding-box แล้ววนซ้ำในโซน border 1px เห็นเป็นเส้นสีเข้มที่ขอบ — ต้องประกาศหลัง background shorthand เพราะ shorthand จะ reset origin */
+.oc-btn-primary,.oc-btn-amber,.oc-btn-emerald,.oc-btn-sky,.oc-btn-red,.oc-btn-danger:hover{background-origin:border-box}
 .oc-btn:disabled{cursor:not-allowed;opacity:.5}
 /* ไอคอนในปุ่มไม่รับคลิก -> event.target เป็นปุ่มเสมอ */
 .oc-btn i,.oc-btn svg{pointer-events:none}
